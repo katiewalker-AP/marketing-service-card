@@ -1,0 +1,23 @@
+{
+  "name": "add-people-content-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio where the Add People team edits website content",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "seed": "cat seed/*.ndjson > .seed-all.ndjson && sanity dataset import .seed-all.ndjson production --missing && rm .seed-all.ndjson",
+    "seed:replace": "cat seed/*.ndjson > .seed-all.ndjson && sanity dataset import .seed-all.ndjson production --replace && rm .seed-all.ndjson"
+  },
+  "dependencies": {
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.26.0",
+    "styled-components": "^6.1.15"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
