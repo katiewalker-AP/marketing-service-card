@@ -491,11 +491,11 @@
   <div class="hero-inner">
   <!-- Left copy -->
   <div class="hero-left">
-    <div class="hero-eyebrow">Marketing Team · Service Card</div>
-    <h1>What We Do &amp; <em>How We Deliver</em></h1>
-    <p class="hero-body">A clear overview of our services, what you can expect, and how to work with the marketing team effectively.</p>
+    <div class="hero-eyebrow" id="heroEyebrow">Marketing Team · Service Card</div>
+    <h1 id="heroHeading">What We Do &amp; <em>How We Deliver</em></h1>
+    <p class="hero-body" id="heroIntro">A clear overview of our services, what you can expect, and how to work with the marketing team effectively.</p>
     <div class="hero-actions">
-      <a href="https://forms.monday.com/forms/8a7bb4939431efc49420b5ddf09b7f25?r=use1" target="_blank" class="btn-primary" style="background:var(--orange);">
+      <a href="https://forms.monday.com/forms/8a7bb4939431efc49420b5ddf09b7f25?r=use1" target="_blank" rel="noopener" class="btn-primary js-request-link" style="background:var(--orange);">
         Submit a Request
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -518,7 +518,7 @@
 
 <!-- STATS STRIP ──────────────────────────── -->
 <section class="stats-strip">
-  <div class="stats-inner">
+  <div class="stats-inner" id="statsInner">
     <div class="stat-item fade-up">
       <div class="stat-eyebrow">What we cover</div>
       <span class="stat-num stat-num-accent">10</span>
@@ -558,7 +558,7 @@
       <p class="sub">Three steps between idea and delivery.</p>
     </div>
     <div class="timeline fade-up">
-      <div class="tl-track">
+      <div class="tl-track" id="processSteps">
         <div class="tl-step">
           <div class="tl-node">01</div>
           <div>
@@ -584,7 +584,7 @@
     </div>
     <div class="notice fade-up">
       <div class="notice-icon" style="background:var(--orange);">⚡</div>
-      <div class="notice-body">
+      <div class="notice-body" id="urgentNotice">
         <span style="color:var(--yellow);font-weight:400;">Business Critical?</span> Requests outside the 10 working day notice period must be agreed directly with <a href="mailto:chloe.potts@addpeople.co.uk" style="color:var(--yellow);font-weight:400;text-decoration:underline;text-underline-offset:3px;">Chloe Potts</a> or <a href="mailto:jack.bird@addpeople.co.uk" style="color:var(--yellow);font-weight:400;text-decoration:underline;text-underline-offset:3px;">Jack Bird</a> before submission.
       </div>
     </div>
@@ -608,18 +608,18 @@
         <div class="leg"><div class="leg-sw" style="background:var(--cyan)"></div>Additional range to maximum</div>
       </div>
     </div>
-    <p style="font-family:'GT Walsheim Pro',sans-serif;font-size:0.72rem;color:var(--text-l);line-height:1.6;margin-top:20px;">* Revisions will be completed within 1–3 working days. If a revision constitutes a significant change from the original brief, this will restart the timing process.</p>
+    <p style="font-family:'GT Walsheim Pro',sans-serif;font-size:0.72rem;color:var(--text-l);line-height:1.6;margin-top:20px;" id="slaFootnote">* Revisions will be completed within 1–3 working days. If a revision constitutes a significant change from the original brief, this will restart the timing process.</p>
   </div>
 </section>
 
 <!-- CTA ───────────────────────────────────── -->
 <section id="request" class="cta-section">
   <div>
-    <div class="eyebrow">Ready to Go</div>
-    <h2>Submit Your<br><em>Marketing Request</em></h2>
-    <p>All standard requests need 10 working days notice. Fill in the brief and we'll take it from there.</p>
-    <a href="https://forms.monday.com/forms/8a7bb4939431efc49420b5ddf09b7f25?r=use1" target="_blank" class="btn-primary" style="display:inline-flex;">
-      Open Request Form
+    <div class="eyebrow" id="ctaEyebrow">Ready to Go</div>
+    <h2 id="ctaHeading">Submit Your<br><em>Marketing Request</em></h2>
+    <p id="ctaBody">All standard requests need 10 working days notice. Fill in the brief and we'll take it from there.</p>
+    <a href="https://forms.monday.com/forms/8a7bb4939431efc49420b5ddf09b7f25?r=use1" target="_blank" rel="noopener" class="btn-primary js-request-link" style="display:inline-flex;">
+      <span id="ctaButtonLabel">Open Request Form</span>
       <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
     </a>
   </div>
@@ -628,8 +628,133 @@
 <footer>Add People &nbsp;·&nbsp; Marketing Team Service Card</footer>
 
 <script>
+// ── Content from Sanity CMS ────────────────
+// The team edits this page's text in Sanity Studio. It is fetched live from
+// Sanity's CDN, so published changes appear without a redeploy. If Sanity
+// can't be reached (or isn't set up yet), the built-in content below is used.
+const SANITY = {
+  projectId: 'REPLACE_WITH_PROJECT_ID',  // from sanity.io/manage
+  dataset: 'production',
+  apiVersion: '2025-02-19',
+  documentId: 'serviceCard',
+  timeoutMs: 4000,
+};
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+
+function fetchCmsContent() {
+  if (!/^[a-z0-9-]+$/.test(SANITY.projectId)) return Promise.resolve(null);
+  const url = 'https://' + SANITY.projectId + '.apicdn.sanity.io/v' + SANITY.apiVersion +
+    '/data/query/' + SANITY.dataset +
+    '?query=' + encodeURIComponent('*[_id == $id][0]') +
+    '&' + encodeURIComponent('$id') + '=' + encodeURIComponent(JSON.stringify(SANITY.documentId));
+  const ctrl = new AbortController();
+  const timer = setTimeout(function() { ctrl.abort(); }, SANITY.timeoutMs);
+  return fetch(url, { signal: ctrl.signal })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(j) { return (j && j.result) || null; })
+    .catch(function(err) { console.warn('[CMS] Using built-in content:', err); return null; })
+    .finally(function() { clearTimeout(timer); });
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el && value) el.textContent = value;
+}
+
+function setHeading(id, main, emphasis, lineBreak) {
+  const el = document.getElementById(id);
+  if (!el || !main) return;
+  el.innerHTML = esc(main) + (emphasis ? (lineBreak ? '<br>' : ' ') + '<em>' + esc(emphasis) + '</em>' : '');
+}
+
+function renderStats(stats) {
+  const numClass = [' stat-num-accent', '', ''];
+  const numStyle = ['', '', ' style="color:var(--yellow)"'];
+  document.getElementById('statsInner').innerHTML = stats.slice(0, 3).map(function(s, i) {
+    return '<div class="stat-item fade-up">' +
+      '<div class="stat-eyebrow">' + esc(s.eyebrow) + '</div>' +
+      '<span class="stat-num' + numClass[i] + '"' + numStyle[i] + '>' + esc(s.value) + '</span>' +
+      '<span class="stat-lbl">' + esc(s.label) + '</span>' +
+    '</div>';
+  }).join('');
+}
+
+function renderSteps(steps) {
+  document.getElementById('processSteps').innerHTML = steps.map(function(s, i) {
+    return '<div class="tl-step">' +
+      '<div class="tl-node">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<div><div class="tl-title">' + esc(s.title) + '</div>' +
+      '<div class="tl-desc">' + esc(s.description) + '</div></div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderNotice(n) {
+  const linkStyle = 'color:var(--yellow);font-weight:400;text-decoration:underline;text-underline-offset:3px;';
+  const links = (n.contacts || []).filter(function(c) { return c && c.name; }).map(function(c) {
+    return c.email
+      ? '<a href="mailto:' + esc(c.email) + '" style="' + linkStyle + '">' + esc(c.name) + '</a>'
+      : esc(c.name);
+  });
+  const people = links.length > 1
+    ? links.slice(0, -1).join(', ') + ' or ' + links[links.length - 1]
+    : (links[0] || '');
+  document.getElementById('urgentNotice').innerHTML =
+    (n.label ? '<span style="color:var(--yellow);font-weight:400;">' + esc(n.label) + '</span> ' : '') +
+    esc(n.text) + (people ? ' ' + people : '') + (n.textAfter ? ' ' + esc(n.textAfter) : '');
+}
+
+function applyCmsText(c) {
+  const hero = c.hero || {};
+  setText('heroEyebrow', hero.eyebrow);
+  setHeading('heroHeading', hero.heading, hero.headingEmphasis, false);
+  setText('heroIntro', hero.intro);
+
+  if (typeof c.requestFormUrl === 'string' && /^https:\/\//.test(c.requestFormUrl)) {
+    document.querySelectorAll('.js-request-link').forEach(function(a) { a.href = c.requestFormUrl; });
+  }
+  if (Array.isArray(c.stats) && c.stats.length) renderStats(c.stats);
+  if (Array.isArray(c.processSteps) && c.processSteps.length) renderSteps(c.processSteps);
+  if (c.urgentNotice && c.urgentNotice.text) renderNotice(c.urgentNotice);
+  setText('slaFootnote', c.slaFootnote);
+
+  const cta = c.cta || {};
+  setText('ctaEyebrow', cta.eyebrow);
+  setHeading('ctaHeading', cta.heading, cta.headingEmphasis, true);
+  setText('ctaBody', cta.body);
+  setText('ctaButtonLabel', cta.buttonLabel);
+}
+
+// Sanity services carry text only; shapes and colours come from position
+function cmsServices(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(function(s) { return s && s.title; }).map(function(s, i) {
+    const design = defaultServices[i % defaultServices.length];
+    return {
+      num: String(i + 1).padStart(2, '0'),
+      color: design.color,
+      shape: design.shape,
+      title: s.title,
+      desc: s.description || '',
+      deliverables: Array.isArray(s.deliverables) ? s.deliverables : [],
+    };
+  });
+}
+
+function cmsSlas(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(function(d) {
+    return d && d.label && typeof d.min === 'number' && typeof d.max === 'number';
+  });
+}
+
 // ── Service cards ──────────────────────────
-const services = [
+const defaultServices = [
   {
     num:'01', color:'#0A24E3', top:'#0A24E3',
     // Target circles — brand pattern "growth, ripples of influence"
@@ -763,41 +888,44 @@ const lightTag  = 'border-color:rgba(255,255,255,0.5);color:#fff';
 const yellowTag = 'border-color:rgba(23,51,64,0.4);color:#173340';
 const tagPalette = ['#E3664F','#173340','#0A24E3','#E3664F','#0A24E3','#173340'];
 
-const grid = document.getElementById('servicesGrid');
-services.forEach(function(s, i) {
-  const card = document.createElement('div');
-  const extra = bentoMap[i] || '';
-  card.className = ('svc-card fade-up ' + extra).trim();
+// Render the service cards (design comes from defaultServices by position)
+function renderServices(services) {
+  const grid = document.getElementById('servicesGrid');
+  services.forEach(function(s, i) {
+    const card = document.createElement('div');
+    const extra = bentoMap[i] || '';
+    card.className = ('svc-card fade-up ' + extra).trim();
 
-  const isDark   = extra.indexOf('bento-blue') > -1 || extra.indexOf('bento-dark') > -1;
-  const isYellow = extra.indexOf('bento-yellow') > -1;
-  const tagStyle = isDark ? lightTag : isYellow ? yellowTag : ('border-color:' + s.color + ';color:' + s.color);
+    const isDark   = extra.indexOf('bento-blue') > -1 || extra.indexOf('bento-dark') > -1;
+    const isYellow = extra.indexOf('bento-yellow') > -1;
+    const tagStyle = isDark ? lightTag : isYellow ? yellowTag : ('border-color:' + s.color + ';color:' + s.color);
 
-  const dlvTags = s.deliverables.map(function(d, di) {
-    var tc = 'border-color:' + tagPalette[di % tagPalette.length] + ';color:' + tagPalette[di % tagPalette.length];
-    return '<span class="tag" style="' + tc + '">' + d + '</span>';
-  }).join('');
+    const dlvTags = s.deliverables.map(function(d, di) {
+      var tc = 'border-color:' + tagPalette[di % tagPalette.length] + ';color:' + tagPalette[di % tagPalette.length];
+      return '<span class="tag" style="' + tc + '">' + esc(d) + '</span>';
+    }).join('');
 
-  card.innerHTML =
-    '<div class="svc-top">' +
-      '<span class="svc-num">' + s.num + '</span>' +
-      '<svg class="svc-shape" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">' + s.shape + '</svg>' +
-    '</div>' +
-    '<div class="svc-title">' + s.title + '</div>' +
-    '<div class="svc-desc">' + s.desc + '</div>' +
-    '<div class="svc-hint"><div class="svc-plus">+</div><span>See deliverables</span></div>' +
-    '<div class="svc-details">' +
-      '<hr class="svc-hr"/>' +
-      '<div class="dlv-label">Typical Deliverables</div>' +
-      '<div class="dlv-wrap">' + dlvTags + '</div>' +
-    '</div>';
+    card.innerHTML =
+      '<div class="svc-top">' +
+        '<span class="svc-num">' + s.num + '</span>' +
+        '<svg class="svc-shape" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">' + s.shape + '</svg>' +
+      '</div>' +
+      '<div class="svc-title">' + esc(s.title) + '</div>' +
+      '<div class="svc-desc">' + esc(s.desc) + '</div>' +
+      '<div class="svc-hint"><div class="svc-plus">+</div><span>See deliverables</span></div>' +
+      '<div class="svc-details">' +
+        '<hr class="svc-hr"/>' +
+        '<div class="dlv-label">Typical Deliverables</div>' +
+        '<div class="dlv-wrap">' + dlvTags + '</div>' +
+      '</div>';
 
-  card.addEventListener('click', function() { card.classList.toggle('open'); });
-  grid.appendChild(card);
-});
+    card.addEventListener('click', function() { card.classList.toggle('open'); });
+    grid.appendChild(card);
+  });
+}
 
 // ── SLA Chart ─────────────────────────────
-const slaData = [
+const defaultSlaData = [
   { label:'Acquisition Campaign',        min:15, max:30 },
   { label:'Lead Nurture Campaign',        min:10, max:20 },
   { label:'Video Creation',              min:10, max:20 },
@@ -808,89 +936,107 @@ const slaData = [
   { label:'Email Template',              min:5,  max:5  },
   { label:'Social Media',                min:3,  max:5  },
   { label:'Presentation Rework',         min:3,  max:5  },
-].sort((a,b)=>b.max-a.max);
+];
 
-const ctx = document.getElementById('slaChart').getContext('2d');
-new Chart(ctx, {
-  type: 'bar',
-  data: {
-    labels: slaData.map(d=>d.label),
-    datasets: [
-      {
-        label: 'Min (working days)',
-        data: slaData.map(d=>d.min),
-        backgroundColor: '#0A24E3',
-        borderWidth: 0,
-        borderRadius: { topLeft:5, bottomLeft:5 },
-        borderSkipped: false,
-      },
-      {
-        label: 'Additional to max',
-        data: slaData.map(d=>d.max-d.min),
-        backgroundColor: '#6DCCF2',
-        borderWidth: 0,
-        borderRadius: { topRight:5, bottomRight:5 },
-        borderSkipped: false,
-      }
-    ]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    indexAxis: 'y',
-    scales: {
-      x: {
-        stacked: true,
-        grid: { color: 'rgba(23,51,64,0.06)' },
-        ticks: {
-          color: '#718096',
-          font: { family:"'GT Walsheim Pro', sans-serif", size: 11 },
-          callback: v => v + ' days'
+function renderSlaChart(raw) {
+  const slaData = raw.slice().sort((a,b)=>b.max-a.max);
+  const ctx = document.getElementById('slaChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: slaData.map(d=>d.label),
+      datasets: [
+        {
+          label: 'Min (working days)',
+          data: slaData.map(d=>d.min),
+          backgroundColor: '#0A24E3',
+          borderWidth: 0,
+          borderRadius: { topLeft:5, bottomLeft:5 },
+          borderSkipped: false,
         },
-        border: { color: 'rgba(23,51,64,0.12)' },
-      },
-      y: {
-        stacked: true,
-        grid: { display: false },
-        ticks: {
-          color: '#173340',
-          font: { family:"'GT Walsheim Pro', sans-serif", size: 12, weight: '500' }
-        },
-        border: { color: 'rgba(23,51,64,0.12)' }
-      }
+        {
+          label: 'Additional to max',
+          data: slaData.map(d=>d.max-d.min),
+          backgroundColor: '#6DCCF2',
+          borderWidth: 0,
+          borderRadius: { topRight:5, bottomRight:5 },
+          borderSkipped: false,
+        }
+      ]
     },
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        backgroundColor: '#173340',
-        titleColor: '#F7F5F2',
-        bodyColor: 'rgba(247,245,242,0.65)',
-        cornerRadius: 8,
-        padding: 14,
-        callbacks: {
-          title: items => slaData[items[0].dataIndex].label,
-          label: () => '',
-          afterTitle: items => {
-            const d = slaData[items[0].dataIndex];
-            return '  ' + (d.min===d.max ? `${d.min} working days` : `${d.min}–${d.max} working days`);
-          }
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      scales: {
+        x: {
+          stacked: true,
+          grid: { color: 'rgba(23,51,64,0.06)' },
+          ticks: {
+            color: '#718096',
+            font: { family:"'GT Walsheim Pro', sans-serif", size: 11 },
+            callback: v => v + ' days'
+          },
+          border: { color: 'rgba(23,51,64,0.12)' },
         },
-        filter: item => item.datasetIndex === 0
+        y: {
+          stacked: true,
+          grid: { display: false },
+          ticks: {
+            color: '#173340',
+            font: { family:"'GT Walsheim Pro', sans-serif", size: 12, weight: '500' }
+          },
+          border: { color: 'rgba(23,51,64,0.12)' }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#173340',
+          titleColor: '#F7F5F2',
+          bodyColor: 'rgba(247,245,242,0.65)',
+          cornerRadius: 8,
+          padding: 14,
+          callbacks: {
+            title: items => slaData[items[0].dataIndex].label,
+            label: () => '',
+            afterTitle: items => {
+              const d = slaData[items[0].dataIndex];
+              return '  ' + (d.min===d.max ? `${d.min} working days` : `${d.min}–${d.max} working days`);
+            }
+          },
+          filter: item => item.datasetIndex === 0
+        }
       }
-    }
-  }
-});
-
-// ── Fade-up observer ──────────────────────
-const obs = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 70);
-      obs.unobserve(e.target);
     }
   });
-}, { threshold: 0.08 });
-document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+}
+
+// ── Fade-up observer ──────────────────────
+function startFadeUps() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+}
+
+
+// ── Boot: load content, then render ────────
+fetchCmsContent().then(function(c) {
+  if (c) {
+    try { applyCmsText(c); } catch (err) { console.warn('[CMS] Could not apply text:', err); }
+  }
+  const services = c ? cmsServices(c.services) : [];
+  renderServices(services.length ? services : defaultServices);
+  const slas = c ? cmsSlas(c.slas) : [];
+  renderSlaChart(slas.length ? slas : defaultSlaData);
+  startFadeUps();
+});
 </script>
 </body>
 </html>
