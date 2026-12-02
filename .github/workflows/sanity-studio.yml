@@ -1,0 +1,93 @@
+# Deploys the Add People Content Studio to https://addpeople-content.sanity.studio
+#
+# Needs a repository secret SANITY_AUTH_TOKEN: a Sanity API token for project
+# 7ybuwawk (sanity.io/manage → API → Tokens). See studio/README.md.
+#
+# - Runs automatically when anything in studio/ changes on main.
+# - Run it by hand (Actions → Sanity Studio → Run workflow) with "First-time
+#   setup" ticked to also create the dataset, allow the sites in CORS and
+#   import the current content of all three pages.
+
+name: Sanity Studio
+
+on:
+  push:
+    branches: [main]
+    paths: ['studio/**', '.github/workflows/sanity-studio.yml']
+  workflow_dispatch:
+    inputs:
+      setup:
+        description: 'First-time setup: create dataset, add CORS origins, import current page content'
+        type: boolean
+        default: false
+      service_card_url:
+        description: 'Service Card Netlify address, e.g. https://your-site.netlify.app (setup only)'
+        type: string
+        required: false
+
+concurrency:
+  group: sanity-studio
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    env:
+      SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - name: Check token
+        run: |
+          if [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "::error::Add a SANITY_AUTH_TOKEN repository secret first (see studio/README.md)."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Create public production dataset if missing
+        if: inputs.setup
+        run: |
+          if npx sanity dataset list | grep -qx production; then
+            echo "Dataset 'production' already exists"
+          else
+            npx sanity dataset create production --visibility public || echo "::warning::Could not create dataset (it may already exist)"
+          fi
+
+      - name: Allow the sites to read content (CORS)
+        if: inputs.setup
+        env:
+          SERVICE_CARD_URL: ${{ inputs.service_card_url }}
+        run: |
+          existing="$(npx sanity cors list || true)"
+          for origin in \
+            https://add-people-ecom-access.vercel.app \
+            https://add-people-ecom-us-access.vercel.app \
+            ${SERVICE_CARD_URL%/}; do
+            case "$origin" in https://*) ;; *) echo "Skipping invalid origin: $origin"; continue ;; esac
+            if printf '%s\n' "$existing" | grep -qxF "$origin"; then
+              echo "Already allowed: $origin"
+            else
+              npx sanity cors add "$origin" --no-credentials || echo "::warning::Could not add $origin (it may already be allowed)"
+            fi
+          done
+
+      - name: Import current page content (skips pages already in Sanity)
+        if: inputs.setup
+        run: npm run seed
+
+      - name: Deploy Studio
+        run: npx sanity deploy --yes
