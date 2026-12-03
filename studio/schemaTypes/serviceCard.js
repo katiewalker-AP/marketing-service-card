@@ -33,6 +33,23 @@ export const serviceCard = defineType({
           type: 'string',
         }),
         defineField({name: 'intro', title: 'Intro text', type: 'text', rows: 3}),
+        defineField({
+          name: 'image',
+          title: 'Hero image or GIF',
+          description:
+            'Shown on the right of the hero. Animated GIFs keep moving. Square works best (the current one is 1000 × 1000). ' +
+            'Keep files under about 5 MB so the page loads quickly. Leave empty to keep the current animation.',
+          type: 'image',
+          options: {accept: 'image/gif,image/png,image/jpeg,image/webp'},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Description for screen readers',
+              type: 'string',
+              initialValue: 'Marketing Team',
+            }),
+          ],
+        }),
       ],
     }),
     defineField({
